@@ -1,0 +1,65 @@
+<template>
+  <q-item>
+    <q-item-section avatar>
+      <q-checkbox
+        :model-value="todo.done"
+        @update:model-value="toggle"
+        color="primary"
+      />
+    </q-item-section>
+
+    <q-item-section>
+      <q-item-label :class="{ 'text-decoration-line-through text-grey-6': todo.done }">
+        {{ todo.title }}
+      </q-item-label>
+      <q-item-label v-if="todo.description" caption lines="2">
+        {{ todo.description }}
+      </q-item-label>
+    </q-item-section>
+
+    <q-item-section side>
+      <q-btn
+        flat
+        round
+        dense
+        icon="delete"
+        color="negative"
+        @click="remove"
+      />
+    </q-item-section>
+  </q-item>
+</template>
+
+<script lang="ts">
+import { defineComponent, PropType } from 'vue'
+import type { ITodoItem } from '../types/ITodoItem'
+import { useTodoStore } from '../stores/todoStore'
+
+export default defineComponent({
+  name: 'TodoItem',
+
+  props: {
+    todo: {
+      type: Object as PropType<ITodoItem>,
+      required: true
+    }
+  },
+
+  setup(props) {
+    const todoStore = useTodoStore()
+
+    const toggle = (): void => {
+      todoStore.toggleTodo(props.todo.id)
+    }
+
+    const remove = (): void => {
+      todoStore.removeTodo(props.todo.id)
+    }
+
+    return {
+      toggle,
+      remove
+    }
+  }
+})
+</script>
