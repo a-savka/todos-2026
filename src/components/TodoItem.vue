@@ -1,6 +1,6 @@
 <template>
   <q-item>
-    <q-item-section avatar>
+    <q-item-section avatar class="top-aligned">
       <q-checkbox
         :model-value="todo.done"
         @update:model-value="toggle"
@@ -12,8 +12,8 @@
       <q-item-label :class="{ 'text-decoration-line-through text-grey-6': todo.done }">
         {{ todo.title }}
       </q-item-label>
-      <q-item-label v-if="todo.description" caption lines="2">
-        {{ todo.description }}
+      <q-item-label caption lines="2">
+        {{ todo.description || '\u00A0' }}
       </q-item-label>
     </q-item-section>
 
@@ -28,6 +28,7 @@
       />
     </q-item-section>
   </q-item>
+
 </template>
 
 <script lang="ts">
@@ -63,3 +64,16 @@ export default defineComponent({
   }
 })
 </script>
+
+<style land="scss" scoped>
+
+.text-decoration-line-through {
+    text-decoration: line-through;
+}
+
+.top-aligned {
+    align-items: flex-start;
+    margin-top: -12px;
+}
+
+</style>

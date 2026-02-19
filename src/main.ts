@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { Quasar, Notify } from 'quasar'
 import { createPinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 
 import router from './router'
 import App from './App.vue'
@@ -19,7 +20,10 @@ app.use(Quasar, {
   }
 })
 
-app.use(createPinia())
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
+
+app.use(pinia)
 app.use(router)
 
 app.mount('#app')

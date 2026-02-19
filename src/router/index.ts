@@ -9,6 +9,11 @@ const routes: RouteRecordRaw[] = [
         path: '',
         name: 'index',
         component: () => import('../pages/IndexPage.vue')
+      },
+      {
+        path: 'create',
+        name: 'create',
+        component: () => import('../pages/CreateTodo.vue')
       }
     ]
   }

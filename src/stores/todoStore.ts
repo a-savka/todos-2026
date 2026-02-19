@@ -35,4 +35,4 @@ export const useTodoStore = defineStore('todo', () => {
     removeTodo,
     toggleTodo
   }
-})
+}, {persist: true})

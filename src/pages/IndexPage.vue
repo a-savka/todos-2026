@@ -10,6 +10,16 @@
         :key="todo.id"
         :todo="todo"
       />
+
+      <q-item class="btn-item">
+        <q-btn
+          label="Добавить тудушку"
+          color="primary"
+          icon="add"
+          unelevated
+          to="/create"
+        />
+      </q-item>
     </q-list>
 
     <div v-else class="text-center q-mt-xl text-grey-6">
@@ -45,3 +55,10 @@ export default defineComponent({
   }
 })
 </script>
+
+
+<style lang="scss" scoped>
+.btn-item {
+  padding-top: 20px;
+}
+</style>
