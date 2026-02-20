@@ -35,6 +35,7 @@
 import { defineComponent, PropType } from 'vue'
 import type { ITodoItem } from '../types/ITodoItem'
 import { useTodoStore } from '../stores/todoStore'
+import { Dialog } from 'quasar';
 
 export default defineComponent({
   name: 'TodoItem',
@@ -51,16 +52,30 @@ export default defineComponent({
 
     const toggle = (): void => {
       todoStore.toggleTodo(props.todo.id)
-    }
+  }
 
     const remove = (): void => {
-      todoStore.removeTodo(props.todo.id)
-    }
+      Dialog.create({
+        title: 'Подтверждение',
+        message: `Удалить задачу "${props.todo.title}"?`,
+        persistent: true,
+        ok: {
+          label: 'Удалить',
+          color: 'negative'
+        },
+        cancel: {
+          label: 'Отмена',
+          flat: true
+        }
+      }).onOk(() => {
+        todoStore.removeTodo(props.todo.id)
+      });
+    };
 
     return {
       toggle,
       remove
-    }
+    };
   }
 })
 </script>
