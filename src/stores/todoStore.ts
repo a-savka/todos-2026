@@ -8,6 +8,7 @@ export const useTodoStore = defineStore('todo', () => {
   const addTodo = (title: string, description: string): void => {
     const newTodo: ITodoItem = {
       id: Date.now(),
+      date: new Date(),
       title,
       description,
       done: false

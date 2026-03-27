@@ -4,11 +4,16 @@
       Мои задачи
     </div>
 
-    <q-list v-if="todoStore.todos.length > 0" separator>
-      <TodoItem
-        v-for="todo in todoStore.todos"
-        :key="todo.id"
-        :todo="todo"
+    <q-list separator>
+
+      <q-item class="q-pb-lg">
+        <TodoForm class="full-width" />
+      </q-item>
+
+      <TodoList
+        :items="todoStore.todos"
+        @toggle="toggle"
+        @delete="remove"
       />
 
       <q-item class="btn-item">
@@ -22,38 +27,24 @@
       </q-item>
     </q-list>
 
-    <div v-else class="text-center q-mt-xl text-grey-6">
-      <q-icon name="assignment" size="64px" />
-      <div class="text-h6 q-mt-md">
-        Задач пока что нет
-      </div>
-      <div class="text-body2">
-        Добавь свою первую задачу
-      </div>
-    </div>
   </q-page>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script lang="ts" setup>
 import { useTodoStore } from '../stores/todoStore'
-import TodoItem from '../components/TodoItem.vue'
+import TodoForm from '../components/TodoForm.vue';
+import TodoList from '../components/TodoList.vue';
 
-export default defineComponent({
-  name: 'IndexPage',
+const todoStore = useTodoStore()
 
-  components: {
-    TodoItem
-  },
+const toggle = (id: number): void => {
+  todoStore.toggleTodo(id)
+}
 
-  setup() {
-    const todoStore = useTodoStore()
+const remove = (id: number): void => {
+  todoStore.removeTodo(id)
+}
 
-    return {
-      todoStore
-    }
-  }
-})
 </script>
 
 

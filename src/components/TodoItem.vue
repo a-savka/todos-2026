@@ -13,7 +13,7 @@
         {{ todo.title }}
       </q-item-label>
       <q-item-label caption lines="2">
-        {{ todo.description || '\u00A0' }}
+        {{ formatDate(todo.date) }} {{ todo.description || '\u00A0' }}
       </q-item-label>
     </q-item-section>
 
@@ -28,56 +28,52 @@
       />
     </q-item-section>
   </q-item>
-
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType } from 'vue'
+<script setup lang="ts">
+
 import type { ITodoItem } from '../types/ITodoItem'
-import { useTodoStore } from '../stores/todoStore'
-import { Dialog } from 'quasar';
+import { Dialog } from 'quasar'
 
-export default defineComponent({
-  name: 'TodoItem',
+interface Props {
+  todo: ITodoItem
+}
 
-  props: {
-    todo: {
-      type: Object as PropType<ITodoItem>,
-      required: true
+const props = defineProps<Props>()
+
+const emit = defineEmits<{
+  (e: 'toggle', id: number): void
+  (e: 'delete', id: number): void
+}>()
+
+const toggle = () => {
+  emit('toggle', props.todo.id)
+}
+
+const remove = () => {
+  Dialog.create({
+    title: 'Подтверждение',
+    message: `Удалить задачу "${props.todo.title}"?`,
+    persistent: true,
+    ok: {
+      label: 'Удалить',
+      color: 'negative'
+    },
+    cancel: {
+      label: 'Отмена',
+      flat: true
     }
-  },
+  }).onOk(() => {
+    emit('delete', props.todo.id)
+  })
+}
 
-  setup(props) {
-    const todoStore = useTodoStore()
+const formatDate = (date: Date | undefined) => {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('en-GB')
+}
 
-    const toggle = (): void => {
-      todoStore.toggleTodo(props.todo.id)
-  }
 
-    const remove = (): void => {
-      Dialog.create({
-        title: 'Подтверждение',
-        message: `Удалить задачу "${props.todo.title}"?`,
-        persistent: true,
-        ok: {
-          label: 'Удалить',
-          color: 'negative'
-        },
-        cancel: {
-          label: 'Отмена',
-          flat: true
-        }
-      }).onOk(() => {
-        todoStore.removeTodo(props.todo.id)
-      });
-    };
-
-    return {
-      toggle,
-      remove
-    };
-  }
-})
 </script>
 
 <style land="scss" scoped>
