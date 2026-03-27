@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
 import type { ITodoItem } from '../types/ITodoItem'
+import { useLocalStorage } from '../composables/useLocalStorage'
 
 export const useTodoStore = defineStore('todo', () => {
-  const todos = ref<ITodoItem[]>([])
+  const todos = useLocalStorage<ITodoItem[]>('todos', [])
 
   const addTodo = (title: string, description: string): void => {
     const newTodo: ITodoItem = {
@@ -36,4 +36,4 @@ export const useTodoStore = defineStore('todo', () => {
     removeTodo,
     toggleTodo
   }
-}, {persist: true})
+})

@@ -2,3 +2,4 @@ node_modules/
 
 project-description.md
 tasks*.md
+dist/
