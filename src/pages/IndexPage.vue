@@ -10,28 +10,32 @@
         <TodoForm class="full-width" />
       </q-item>
 
-      <q-item class="no-separator">
-        <q-btn-toggle
-          v-model="filter"
-          toggle-color="primary"
-          :options="filterOptions"
-          unelevated
-          class="full-width"
-        />
-      </q-item>
+      <q-item class="no-separator q-py-md">
+        <div class="row q-col-gutter-md items-center full-width">
+          <div class="col-12 col-md-auto">
+            <q-btn-toggle
+              v-model="filter"
+              toggle-color="primary"
+              :options="filterOptions"
+              unelevated
+              class="full-width"
+            />
+          </div>
 
-      <q-item class="no-separator">
-        <q-input
-          v-model="searchQuery"
-          outlined
-          dense
-          placeholder="Поиск задач..."
-          clearable
-        >
-          <template v-slot:prepend>
-            <q-icon name="search" />
-          </template>
-        </q-input>
+          <div class="col-12 col-md">
+            <q-input
+              v-model="searchQuery"
+              outlined
+              dense
+              placeholder="Поиск задач..."
+              clearable
+            >
+              <template v-slot:prepend>
+                <q-icon name="search" />
+              </template>
+            </q-input>
+          </div>
+        </div>
       </q-item>
 
       <TodoList
