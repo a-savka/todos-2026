@@ -1,13 +1,19 @@
 <template>
 
     <q-list v-if="props.items.length > 0" separator>
-      <TodoItem
-        v-for="todo in props.items"
-        :key="todo.id"
-        :todo="todo"
-        @toggle="toggle"
-        @delete="remove"
-      />
+        <TransitionGroup
+            name="q-transition--jump-up"
+            tag="div"
+            appear
+        >
+            <TodoItem
+                v-for="todo in props.items"
+                :key="todo.id"
+                :todo="todo"
+                @toggle="toggle"
+                @delete="remove"
+            />
+        </TransitionGroup>
     </q-list>
 
     <div v-else class="text-center q-mt-xl text-grey-6">
