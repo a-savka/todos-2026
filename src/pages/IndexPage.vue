@@ -20,8 +20,22 @@
         />
       </q-item>
 
+      <q-item class="no-separator">
+        <q-input
+          v-model="searchQuery"
+          outlined
+          dense
+          placeholder="Поиск задач..."
+          clearable
+        >
+          <template v-slot:prepend>
+            <q-icon name="search" />
+          </template>
+        </q-input>
+      </q-item>
+
       <TodoList
-        :items="filteredTodos"
+        :items="finalTodos"
         @toggle="toggle"
         @delete="remove"
       />
@@ -41,17 +55,20 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, toRef } from 'vue'
+import { computed, ref, toRef } from 'vue'
 import { useTodoStore } from '../stores/todoStore'
 import { useTodoFilter } from '../composables/useTodoFilter'
+import { useTodoSearch } from '../composables/useTodoSearch'
 import TodoForm from '../components/TodoForm.vue'
 import TodoList from '../components/TodoList.vue'
 
 const todoStore = useTodoStore()
 
 const todosRef = toRef(todoStore, 'todos')
+const searchQuery = ref('')
 
 const { filter, filteredTodos, setFilter } = useTodoFilter(todosRef)
+const { searchedTodos: finalTodos } = useTodoSearch(filteredTodos, searchQuery)
 
 const filterOptions = computed(() => [
   { label: 'Все', value: 'all' },
