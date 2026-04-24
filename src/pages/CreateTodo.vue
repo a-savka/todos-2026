@@ -51,34 +51,34 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useTodoStore } from '@/stores/todoStore'
+import type { TodoCreateRequest } from '@/types/todo'
 
 const title = ref('')
 const description = ref('')
-const formRef = ref()
+const formRef = ref<InstanceType<typeof import('quasar')['QForm']>>()
 
-const store = useTodoStore();
+const store = useTodoStore()
 
-const emit = defineEmits<{
-  (e: 'add-todo', value: string): void
-}>()
-
-const isFormValid = computed(() => {
-  return title.value?.trim().length ?? 0 > 0
+const isFormValid = computed((): boolean => {
+  return (title.value?.trim().length ?? 0) > 0
 })
 
-const onSubmit = async () => {
-
-  console.log('submit handler');
-
-  const isValid = await formRef.value.validate()
+const onSubmit = async (): Promise<void> => {
+  const isValid = await formRef.value?.validate()
 
   if (!isValid) return
 
-  store.addTodo(title.value.trim(), description.value.trim());
-  title.value = '';
-  description.value = '';
+  const request: TodoCreateRequest = {
+    title: title.value.trim(),
+    description: description.value.trim()
+  }
 
-  formRef.value.resetValidation();
+  const success = store.addTodo(request)
+
+  if (success) {
+    title.value = ''
+    description.value = ''
+    formRef.value?.resetValidation()
+  }
 }
-
 </script>

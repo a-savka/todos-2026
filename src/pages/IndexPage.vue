@@ -65,6 +65,7 @@ import { useTodoFilter } from '../composables/useTodoFilter'
 import { useTodoSearch } from '../composables/useTodoSearch'
 import TodoForm from '../components/TodoForm.vue'
 import TodoList from '../components/TodoList.vue'
+import type { TodoFilter } from '../types/todo'
 
 const todoStore = useTodoStore()
 
@@ -75,9 +76,9 @@ const { filter, filteredTodos, setFilter } = useTodoFilter(todosRef)
 const { searchedTodos: finalTodos } = useTodoSearch(filteredTodos, searchQuery)
 
 const filterOptions = computed(() => [
-  { label: 'Все', value: 'all' },
-  { label: 'Активные', value: 'active' },
-  { label: 'Выполненные', value: 'done' }
+  { label: 'Все', value: 'all' as TodoFilter },
+  { label: 'Активные', value: 'active' as TodoFilter },
+  { label: 'Выполненные', value: 'done' as TodoFilter }
 ])
 
 const toggle = (id: number): void => {

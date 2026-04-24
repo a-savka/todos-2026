@@ -32,11 +32,11 @@
 
 <script setup lang="ts">
 
-import type { ITodoItem } from '../types/ITodoItem'
+import type { TodoItem } from '../types/todo'
 import { Dialog } from 'quasar'
 
 interface Props {
-  todo: ITodoItem
+  todo: TodoItem
 }
 
 const props = defineProps<Props>()
