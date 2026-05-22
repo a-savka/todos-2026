@@ -14,7 +14,7 @@
         <div class="row q-col-gutter-md items-center full-width">
           <div class="col-12 col-md-auto">
             <q-btn-toggle
-              v-model="filter"
+              v-model="filterModel"
               toggle-color="primary"
               :options="filterOptions"
               unelevated
@@ -24,7 +24,7 @@
 
           <div class="col-12 col-md">
             <q-input
-              v-model="searchQuery"
+              v-model="searchModel"
               outlined
               dense
               placeholder="Поиск задач..."
@@ -38,8 +38,13 @@
         </div>
       </q-item>
 
+      <div v-if="todoStore.loading" class="text-center q-mt-xl">
+        <q-spinner color="primary" size="40px" />
+      </div>
+
       <TodoList
-        :items="finalTodos"
+        v-else
+        :items="searchedTodos"
         @toggle="toggle"
         @delete="remove"
       />
@@ -59,21 +64,25 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, toRef } from 'vue'
+import { computed } from 'vue'
 import { useTodoStore } from '../stores/todoStore'
-import { useTodoFilter } from '../composables/useTodoFilter'
-import { useTodoSearch } from '../composables/useTodoSearch'
 import TodoForm from '../components/TodoForm.vue'
 import TodoList from '../components/TodoList.vue'
 import type { TodoFilter } from '../types/todo'
 
 const todoStore = useTodoStore()
 
-const todosRef = toRef(todoStore, 'todos')
-const searchQuery = ref('')
+const filterModel = computed({
+  get: () => todoStore.filter,
+  set: (val: TodoFilter) => todoStore.setFilter(val)
+})
 
-const { filter, filteredTodos, setFilter } = useTodoFilter(todosRef)
-const { searchedTodos: finalTodos } = useTodoSearch(filteredTodos, searchQuery)
+const searchModel = computed({
+  get: () => todoStore.searchQuery,
+  set: (val: string | null) => todoStore.setSearchQuery(val ?? '')
+})
+
+const searchedTodos = computed(() => todoStore.searchedTodos)
 
 const filterOptions = computed(() => [
   { label: 'Все', value: 'all' as TodoFilter },
