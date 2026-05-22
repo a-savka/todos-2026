@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "tauri": "tauri",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "mock": "cd mock && node server.js",
+    "mock:seed": "cd mock && node seed.js",
+    "mock:install": "cd mock && npm install"
   },
   "keywords": [],
   "author": "",

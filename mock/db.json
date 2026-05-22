@@ -1,0 +1,57 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "admin",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "todos": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Познакомиться с Vue 3",
+      "description": "Изучить Composition API и script setup",
+      "done": true,
+      "date": "2026-05-20T10:00:00.000Z",
+      "tags": [1]
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "title": "Настроить Pinia store",
+      "description": "Создать модульную структуру store",
+      "done": true,
+      "date": "2026-05-21T14:00:00.000Z",
+      "tags": [1]
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "title": "Добавить mock backend",
+      "description": "Реализовать json-server с JWT аутентификацией",
+      "done": false,
+      "date": "2026-05-22T09:00:00.000Z",
+      "tags": [1, 2]
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "обучение",
+      "color": "#1976D2"
+    },
+    {
+      "id": 2,
+      "name": "разработка",
+      "color": "#21BA45"
+    },
+    {
+      "id": 3,
+      "name": "важное",
+      "color": "#C10015"
+    }
+  ]
+}

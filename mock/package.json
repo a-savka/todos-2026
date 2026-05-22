@@ -1,0 +1,15 @@
+{
+  "name": "todos-mock-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mock backend for todos app",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4",
+    "jsonwebtoken": "^9.0.2",
+    "@faker-js/faker": "^9.7.2"
+  }
+}
