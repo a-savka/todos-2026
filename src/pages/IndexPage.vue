@@ -90,12 +90,12 @@ const filterOptions = computed(() => [
   { label: 'Выполненные', value: 'done' as TodoFilter }
 ])
 
-const toggle = (id: number): void => {
-  todoStore.toggleTodo(id)
+const toggle = async (id: number): Promise<void> => {
+  await todoStore.toggleTodo(id)
 }
 
-const remove = (id: number): void => {
-  todoStore.removeTodo(id)
+const remove = async (id: number): Promise<void> => {
+  await todoStore.removeTodo(id)
 }
 </script>
 

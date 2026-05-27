@@ -73,7 +73,7 @@ const onSubmit = async (): Promise<void> => {
     description: description.value.trim()
   }
 
-  const success = store.addTodo(request)
+  const success = await store.addTodo(request)
 
   if (success) {
     title.value = ''
